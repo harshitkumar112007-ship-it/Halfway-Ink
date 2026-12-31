@@ -34,15 +34,24 @@ body:not([data-mode=home]) #best{visibility:hidden}
 #sound .icon{width:23px;height:23px}
 #sound:active{transform:scale(.93)}
 #home>*{position:absolute;left:50%;transform:translate(-50%,-50%)}
-h1{top:23%;width:min(64vw,76vh,730px);line-height:0}
+h1{top:19.8%;width:min(63vw,71vh,710px);line-height:0}
 #wordmark{width:100%;height:auto}
-.rules{top:37%;white-space:nowrap;text-align:center;font:500 clamp(19px,2.72vh,30px)/1.4 var(--serif);letter-spacing:.004em}
+.rules{top:32.3%;white-space:nowrap;text-align:center;font:500 clamp(19px,2.72vh,30px)/1.4 var(--serif);letter-spacing:.004em}
 .rules span{display:inline-block}
-#demo{top:51.5%;width:min(48vw,51vh,470px);line-height:1}
+#demo{top:44.8%;width:min(48vw,49vh,460px);line-height:1}
 #example{width:100%;display:block}
 .demoLabels{display:flex;margin:0 -3.57%;font:500 clamp(14px,1.82vh,18px)/1.1 var(--sans);color:#355650;letter-spacing:.015em}
 .demoLabels span{width:33.333%;text-align:center}
-.startArea{top:72%;display:flex;flex-direction:column;align-items:center;gap:clamp(9px,1.3vh,17px)}
+.startArea{top:69.5%;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.7vh,20px)}
+.srOnly,#difficulty input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#difficulty{display:grid;grid-template-columns:1fr 1.25fr 1fr;width:min(86vw,45vh,404px);align-items:center;font:600 clamp(18px,2.32vh,24px)/1 var(--serif)}
+#difficulty label{position:relative;cursor:pointer;display:grid;place-items:center;min-height:clamp(44px,6vh,60px);touch-action:manipulation}
+#difficulty label+label:before{content:"";position:absolute;left:0;width:1px;height:43%;background:#214e4a50}
+#difficulty span{position:relative;padding:8px .45em}
+#difficulty input:checked+span{color:#ae3826}
+#difficulty input:checked+span:after{content:"";height:5px;position:absolute;bottom:-1px;left:0;right:0;background:#bc4831;transform:rotate(-2deg);clip-path:polygon(0 65%,7% 42%,3% 38%,35% 8%,82% 7%,100% 26%,93% 41%,99% 62%,68% 56%,33% 84%,7% 97%,13% 70%)}
+#difficulty input:focus-visible+span{outline:2px solid #bd8120;outline-offset:3px}
+@media(hover:hover){#difficulty label:hover span{color:#ae3826}}
 .action{position:relative;display:flex;align-items:center;justify-content:center;gap:.53em;width:var(--action);aspect-ratio:4;color:#fff9eb;font:600 clamp(20px,2.8vh,28px)/1 var(--serif);letter-spacing:.018em;white-space:nowrap;isolation:isolate;transition:transform .16s}
 .action:focus-visible{outline-offset:0;border-radius:4px}
 .action canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;transition:filter .2s}
@@ -51,15 +60,16 @@ h1{top:23%;width:min(64vw,76vh,730px);line-height:0}
 .action:active{transform:translateY(2px) scale(.973)}
 @media(hover:hover){.action:hover canvas{filter:brightness(1.17)}#sound:hover{background:#fffdf6;transform:scale(1.04)}}
 #duration,.requirements,.scoring,.scoring span{display:flex;justify-content:center;align-items:center;gap:.48em;font-weight:500;font-size:clamp(15px,1.84vh,18px)}
-#duration{color:#2d504d}
+#duration{color:#2d504d;white-space:nowrap;font-size:clamp(14px,1.85vh,18px)}
+#duration i{width:4px;height:4px;margin:0 .25em;background:#a1742a;border-radius:50%}
 #duration svg{width:1.13em;height:1.13em}
 .requirements{top:min(94%,calc(100% - 19px - env(safe-area-inset-bottom)));font-size:clamp(13px,1.52vh,16px);font-weight:450;color:#395954;white-space:nowrap;gap:.64em}
 .requirements svg{width:1.55em}
-#play{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);--row:min(94vw,calc(var(--bh) * .96));--gap:clamp(9px,1.85vh,26px)}
+#play{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);--row:min(94vw,max(334px,calc(var(--bh) * .96)));--gap:clamp(9px,1.85vh,26px)}
 #miniLogo{display:block;width:clamp(126px,22vh,230px);margin-bottom:var(--gap)}
 .hud{width:var(--row);display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center}
 .hud>div{display:flex;flex-direction:column;align-items:center;gap:.2em}
-.hud span,#puzzle,.finalCircle span{font:650 clamp(12px,1.48vh,16px)/1.2 var(--sans);text-transform:uppercase;letter-spacing:.155em;color:#41625d}
+.hud span,.puzzleTitle,.finalCircle span{font:650 clamp(12px,1.48vh,16px)/1.2 var(--sans);text-transform:uppercase;letter-spacing:.155em;color:#41625d}
 .hud b{font:600 clamp(24px,3.95vh,44px)/1.06 var(--serif);height:1.1em;font-variant-numeric:tabular-nums}
 #ink{display:flex;gap:clamp(1px,.34vw,5px);justify-content:center;align-items:center}
 #ink svg{width:clamp(15px,min(4.5vw,2.95vh),28px);height:auto;fill:var(--teal);stroke:var(--teal);stroke-width:1.4}
@@ -73,8 +83,21 @@ h1{top:23%;width:min(64vw,76vh,730px);line-height:0}
 #targets{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
 #targets button{border-radius:50%;margin:9%;touch-action:none}
 #targets button:focus-visible{outline-offset:-3px;outline-width:2px}
-.status{width:100%;display:grid;text-align:center;gap:.7vh;place-items:center;margin:0 0 var(--gap)}
-#puzzle{color:#987225}
+.below{display:flex;align-items:center;justify-content:center;margin:0 0 var(--gap);width:100%}
+.status{display:grid;text-align:center;gap:.7vh;place-items:center}
+.puzzleTitle{color:#8e631d;white-space:nowrap}
+#play[data-level=Medium] .below{width:var(--row);justify-content:space-between;padding:0 3px;gap:5px}
+#play[data-level=Medium] .status{justify-items:start;text-align:left}
+#play[data-level=Medium] #feedback{font-size:clamp(16px,min(4.95vw,2.38vh),24px)}
+#hint{font:600 clamp(15px,1.98vh,19px)/1 var(--sans);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#fff9e9dc;min-height:44px;height:5.8vh;max-height:56px;gap:.4em;padding:0 .78em;flex:none;border:1px solid #20504d99;border-radius:6px;color:var(--teal)}
+#hint .icon{stroke-width:1.9}
+#hint b{display:grid;place-items:center;border-radius:50%;height:1.5em;width:1.5em;background:var(--teal);font-size:.9em;color:#fff9ea}
+#hintBar{position:absolute;bottom:0;left:0;width:100%;height:3px;transform-origin:left;background:#bd8423}
+#hint:active:enabled{transform:scale(.97)}
+#hint:disabled{opacity:.55;cursor:default}
+#hint.revealed{background:#ffedc4;color:#885a0d;border-color:#bf8625;opacity:1}
+#hint.revealed b{background:#986415}
+@media(hover:hover){#hint:hover:enabled{border-color:var(--teal);background:#fffdf6}}
 #feedback{font:500 clamp(16px,2.45vh,26px)/1.32 var(--serif);min-height:1.32em;text-wrap:balance;max-width:96vw}
 #feedback.bad{color:#a03828}
 #feedback.good{color:#835608;font-weight:600}
@@ -83,12 +106,13 @@ h1{top:23%;width:min(64vw,76vh,730px);line-height:0}
 .starIcon{color:#dea329;fill:#e5a823;stroke:#b87c16;stroke-width:1;width:1.12em;height:1.12em}
 #results,.resultWrap,.summary,.summary>div,.finalCircle{display:flex;align-items:center;justify-content:center}
 .resultWrap,.summary>div,.finalCircle{flex-direction:column}
-.resultWrap{gap:clamp(12px,2.3vh,25px);animation:enter .4s both}
+.resultWrap{gap:clamp(9px,1.65vh,21px);animation:enter .4s both}
 @keyframes enter{0%{opacity:0;transform:translateY(10px)}}
 h2{font:500 clamp(44px,7.5vh,86px)/1 var(--serif);letter-spacing:-.035em}
 .finalCircle{position:relative;width:min(33vh,65vw,335px);aspect-ratio:1}
 #enso{position:absolute;inset:0;width:100%;height:100%}
-.finalCircle span{font-size:clamp(12px,1.54vh,18px);margin-top:1.7vh}
+.finalCircle span{font-size:clamp(12px,1.54vh,18px);letter-spacing:.12em}
+#finalLevel{color:#95661c}
 .finalCircle strong{font:600 clamp(54px,min(10vh,20vw),118px)/1.07 var(--serif)}
 #record{font:600 clamp(17px,2.5vh,28px)/1.08 var(--serif);color:var(--red);margin-top:-1vh}
 .summary{width:min(94vw,470px);margin-bottom:1.6vh}
@@ -96,32 +120,41 @@ h2{font:500 clamp(44px,7.5vh,86px)/1 var(--serif);letter-spacing:-.035em}
 .summary>div+div{border-left:1px solid #0c50483b}
 .summary b{font:600 clamp(28px,4.6vh,48px)/1 var(--serif)}
 .summary span{font:500 clamp(14px,1.95vh,20px)/1 var(--sans)}
+#change{height:44px;min-width:155px;font-size:clamp(14px,1.84vh,18px);font-weight:550;text-decoration:underline;text-underline-offset:.32em;text-decoration-color:#22534c90;margin-top:-1.2vh}
 @media(max-aspect-ratio:94/100){
- h1{width:min(90vw,65vh);top:23%}
+ h1{width:min(90vw,61vh);top:22%}
  header{top:max(env(safe-area-inset-top),14px);left:18px;right:18px}
  #sound{width:44px;height:44px}
- .rules{top:34%;font-size:clamp(19px,5.1vw,26px)}
+ .rules{top:32.7%;font-size:clamp(19px,5.1vw,26px)}
  .rules span{display:block}
- #demo{width:min(89vw,58vh);top:49.5%}
- .startArea{top:68%}
+ #demo{width:min(89vw,51vh);top:46.2%}
+ .startArea{top:66.4%}
  .requirements{top:min(95%,calc(100% - 18px - env(safe-area-inset-bottom)))}
  #duration{font-size:15px}
  #play{--gap:clamp(10px,2.4vh,24px)}
  #miniLogo{width:min(43vw,21vh)}
- .status{margin-top:1.25vh}
+ .below{margin-top:1.25vh}
  .scoring{font-size:clamp(13px,3.85vw,17px)}
 }
+@media(min-aspect-ratio:52/100) and (max-aspect-ratio:62/100){
+ h1{top:21%}
+}
 @media(min-aspect-ratio:62/100) and (max-aspect-ratio:120/100){
- h1{top:22.5%;width:min(84vw,59vh)}
- .rules{top:36%;line-height:1.25;font-size:clamp(17px,2.72vh,26px)}
+ h1{top:20.8%;width:min(84vw,53vh)}
+ .rules{top:32.5%;line-height:1.25;font-size:clamp(17px,2.72vh,26px)}
  .rules span{display:block}
- #demo{width:min(72vw,53vh);top:53%}
- .startArea{top:73%}
+ #demo{width:min(72vw,48vh);top:46.5%}
+ .startArea{top:69.5%}
 }
 @media(max-height:700px) and (orientation:portrait){
  #play{--gap:1.25vh}
  #miniLogo{width:18vh}
- .status{margin-top:0}
+ .below{margin-top:0}
+ .startArea{top:69%;gap:1vh}
+ #duration{font-size:13px}
+ #difficulty{width:min(90vw,50vh)}
+ #hint{padding:0 .55em;gap:.3em}
+ #play[data-level=Medium] .puzzleTitle{letter-spacing:.1em}
  #feedback{font-size:16px}
  #sound{width:40px;height:40px}
  #best{font-size:14px}
@@ -144,6 +177,9 @@ h2{font:500 clamp(44px,7.5vh,86px)/1 var(--serif);letter-spacing:-.035em}
  #demo{width:56vh;top:48%}
  .demoLabels,#duration{font-size:13px}
  .startArea{top:73%;gap:2px}
+ #difficulty{font-size:16px;width:max(236px,62vh)}
+ #difficulty label{min-height:36px}
+ #duration{font-size:13px}
  .action{font-size:clamp(15px,4.5vh,19px)}
  .requirements{top:93%;font-size:12px}
  #play{width:48%;left:2%;--row:96%;gap:1vh}
@@ -152,7 +188,12 @@ h2{font:500 clamp(44px,7.5vh,86px)/1 var(--serif);letter-spacing:-.035em}
  #feedback{width:98%;font-size:16px;min-height:2.64em}
  #ink svg{width:min(3vw,4vh)}
  .scoring{font-size:12px;gap:.6em}
- .resultWrap{gap:2vh}
+ .resultWrap{gap:1vh}
+ #change{height:32px;font-size:13px;margin-top:0}
+ #hint{padding:0 .5em;gap:.26em;font-size:14px;min-height:40px}
+ #play[data-level=Medium] #feedback{font-size:15px;width:auto;min-height:1.32em}
+ #play[data-level=Medium] .puzzleTitle{font-size:11px;letter-spacing:.09em}
+ #play[data-level=Medium] .below{margin:0;padding:0}
  h2{font-size:10vh}
  .finalCircle{width:32vh}
  .finalCircle strong{font-size:9vh}
@@ -162,6 +203,25 @@ h2{font:500 clamp(44px,7.5vh,86px)/1 var(--serif);letter-spacing:-.035em}
  header{top:7px;right:9px}
  body[data-mode=play] header{right:auto;left:8px}
  body[data-mode=play] #best{display:none}
+}
+@media(max-width:360px){
+ #play[data-level=Medium] #feedback{font-size:15px}
+ #play[data-level=Medium] .puzzleTitle{font-size:11px;letter-spacing:.085em}
+ #hint{padding:0 .45em;gap:.28em}
+}
+@media(max-height:410px) and (orientation:landscape){
+ .finalCircle{width:36vh}
+ .finalCircle span{letter-spacing:.06em;font-size:clamp(9px,2.66vh,10px)}
+ h1{width:61vh;top:13.5%}
+ .rules{top:26.5%}
+ #demo{top:40%;width:48vh}
+ .startArea{top:69.6%;gap:1px}
+ #difficulty{font-size:15px}
+ #difficulty label{min-height:34px}
+ #duration{font-size:12px}
+ #change{height:28px}
+ #record{font-size:14px}
+ .requirements{top:94%}
 }
 @media(max-width:440px){
  #record{font-size:clamp(16px,4.6vw,20px)}
@@ -191,6 +251,7 @@ h2{font:500 clamp(44px,7.5vh,86px)/1 var(--serif);letter-spacing:-.035em}
 <defs>
   <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5c0 4-2.6 8-6 8s-6-4-6-8z M6 5H2q0 8 6 8M18 5h4q0 8-6 8M12 16v5m-5 0h10"/></symbol>
   <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="lamp" viewBox="0 0 24 24"><path d="M9 16c0-3-4-3.6-4-8a7 7 0 0 1 14 0c0 4.4-4 5-4 8zM9 19h6m-5 3h4M9 8q.4-2.5 3-3"/></symbol>
   <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/></symbol>
   <symbol id="audio" viewBox="0 0 24 24"><path d="M16 8q3 4 0 8m3-11q6 7 0 14"/></symbol>
   <symbol id="mute" viewBox="0 0 24 24"><path d="m16 10 5 5m0-5-5 5"/></symbol>
@@ -218,8 +279,13 @@ h2{font:500 clamp(44px,7.5vh,86px)/1 var(--serif);letter-spacing:-.035em}
     <div class="demoLabels"><span>You</span><span>Stamp</span><span>Tap</span></div>
   </div>
   <div class="startArea">
+    <div id="difficulty" role="group" aria-label="Difficulty">
+      <label><input type="radio" name="level" value="Easy"><span>Easy</span></label>
+      <label><input type="radio" name="level" value="Medium" checked><span>Medium</span></label>
+      <label><input type="radio" name="level" value="Hard"><span>Hard</span></label>
+    </div>
+    <div id="duration"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>72 seconds <i></i> <span id="levelNote" aria-live="polite">3 hints per round</span></div>
     <button class="action" id="start"><canvas id="startBrush" aria-hidden="true"></canvas><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z"/></svg>Start Round</button>
-    <div id="duration"><svg class="icon"><use href="#clock"/></svg>72 seconds</div>
   </div>
   <p class="requirements"><svg class="icon"><use href="#device"/></svg>Touch or mouse <span>·</span> Modern browser</p>
 </section>
@@ -231,13 +297,20 @@ h2{font:500 clamp(44px,7.5vh,86px)/1 var(--serif);letter-spacing:-.035em}
     <div><span>Ink</span><b id="ink" role="img" aria-label="3 stamps"></b></div>
   </div>
   <div id="rail"><div id="progress"></div></div>
-  <div id="board" role="group" aria-label="25 pins. Tap or click a different pin, or use arrows and Enter.">
+  <div id="board" role="group" aria-label="25 pins. Tap or click a different pin, or use arrows and Enter." aria-describedby="starList">
+    <span id="starList" class="srOnly"></span>
     <canvas id="grid" aria-hidden="true"></canvas>
     <div id="targets"></div>
   </div>
-  <div class="status">
-    <div id="puzzle"></div>
-    <div id="feedback" role="status" aria-live="polite"></div>
+  <div class="below">
+    <div class="status">
+      <div class="puzzleTitle"><span id="levelTitle"></span><span aria-hidden="true"> · </span><span id="puzzle"></span></div>
+      <div id="feedback" role="status" aria-live="polite"></div>
+    </div>
+    <button type="button" id="hint" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#lamp"/></svg>Hint <b id="hintCount">3</b>
+      <span id="hintBar" aria-hidden="true"></span>
+    </button>
   </div>
   <div class="scoring"><span><svg class="icon starIcon"><use href="#smallstar"/></svg>+1 per star</span><i></i><span>+2 for no misses</span></div>
 </section>
@@ -245,7 +318,7 @@ h2{font:500 clamp(44px,7.5vh,86px)/1 var(--serif);letter-spacing:-.035em}
   <div class="resultWrap">
     <h2 id="ended">Time’s up</h2>
     <div class="finalCircle"><canvas id="enso" aria-hidden="true"></canvas>
-      <span>Final score</span><strong id="final">0</strong>
+      <span id="finalLevel"></span><strong id="final">0</strong><span>Final score</span>
     </div>
     <div id="record">New personal best!</div>
     <div class="summary">
@@ -254,6 +327,7 @@ h2{font:500 clamp(44px,7.5vh,86px)/1 var(--serif);letter-spacing:-.035em}
     </div>
     <button class="action" id="again"><canvas id="againBrush" aria-hidden="true"></canvas>
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 .6 6M4 4v6h6"/></svg>Play Again</button>
+    <button type="button" id="change">Change difficulty</button>
   </div>
 </section>
 </main>
@@ -262,11 +336,24 @@ h2{font:500 clamp(44px,7.5vh,86px)/1 var(--serif);letter-spacing:-.035em}
 'use strict';
 // BEGIN LOGIC
 // A route is the start pin followed by one perfect sequence. Row-major pins 0..24.
-// The first two teach aiming. From the third onward there are tempting detours.
-const routes = [
-  [10,13,4], [4,18,21,5], [15,18,0], [0,9,23,6],
-  [15,22,13,10], [4,23,15,1,9], [16,19,8,1,22], [8,22,15,3,19]
-];
+// The same midpoint rule and one spare stamp apply across all three sets.
+const sets = {
+  Easy: [
+    [10,13,4], [4,18,21,5], [15,18,0], [0,9,23,6],
+    [15,22,13,10], [4,23,15,1,9], [16,19,8,1,22], [8,22,15,3,19]
+  ],
+  // Two scoring openers. A wrong start can earn one or two stars before a detour.
+  Medium: [
+    [1,4,23,0], [6,3,18,10], [2,5,14,17], [7,10,21,8],
+    [1,9,24,21,0], [0,9,23,20,1], [6,3,19,21,2], [6,9,24,21,8]
+  ],
+  // Each wrong opener can lead to three hits with no direct shot at the last star.
+  Hard: [
+    [0,3,24,15,6], [1,20,19,4,21], [0,9,24,1,15], [1,16,23,14,11],
+    [6,19,22,5,4], [1,4,16,5,24], [7,0,19,8,22], [7,21,10,3,22]
+  ]
+};
+const hintBudget=3, revealMs=3000;
 const seconds = 72, pins = Array.from({length:25},(_,i)=>i);
 const x=p=>p%5, y=p=>Math.floor(p/5);
 const sx=s=>(s%9)/2, sy=s=>Math.floor(s/9)/2;
@@ -279,8 +366,8 @@ function transform(p,t) {
   for(let n=t%4;n>0;n--) [a,b]=[4-b,a];
   return a+5*b;
 }
-function layout(i,t) {
-  const path=routes[i].map(p=>transform(p,t));
+function layout(level,i,t) {
+  const path=sets[level][i].map(p=>transform(p,t));
   const stars=path.slice(1).map((p,j)=>midpoint(path[j],p));
   return {current:path[0], stars, ink:stars.length+1, cap:stars.length+1, missed:0};
 }
@@ -308,27 +395,31 @@ function shuffled(list) {
   return a;
 }
 // Keep each puzzle's eight orientations in its own shuffled bag across replays.
-const bags=routes.map(()=>[]), previous=[];
-function deal(i) {
-  const bag=bags[i];
+const bags=new Map();
+function deal(level,i) {
+  const route=sets[level][i];
+  if(!bags.has(route))bags.set(route,{bag:[],previous:-1});
+  const record=bags.get(route), bag=record.bag;
   if(!bag.length) {
     bag.push(...shuffled([0,1,2,3,4,5,6,7]));
-    if(bag[7]===previous[i]) bag.unshift(bag.pop());
+    if(bag[7]===record.previous) bag.unshift(bag.pop());
   }
-  previous[i]=bag.pop();
-  return layout(i,previous[i]);
+  record.previous=bag.pop();
+  return layout(level,i,record.previous);
 }
 function nextLayout(round) {
   if(!round.queue.length) {
-    round.queue=shuffled([2,3,4,5,6,7]);
+    const skip=round.level==='Easy'?2:0;
+    round.queue=shuffled(sets[round.level].map((_,i)=>i).slice(skip));
     if(round.queue[0]===round.last) round.queue.push(round.queue.shift());
   }
   round.number++;
   round.last=round.queue.shift();
-  return deal(round.last);
+  return deal(round.level,round.last);
 }
-function makeRound(now){
-  return {score:0, perfect:0, number:0, queue:routes.map((_,i)=>i), end:now+seconds*1000};
+function makeRound(now,level){
+  return {level, score:0, perfect:0, number:0, queue:sets[level].map((_,i)=>i),
+          hintsLeft:level==='Medium'?hintBudget:0, end:now+seconds*1000};
 }
 // END LOGIC
 // The lettering, brush marks and landscape are drawn locally, once per size.
@@ -870,7 +961,7 @@ function boardView(now){
       }
     }
   }
-  const active=board.current, aim=hover!==null?hover:keyFocus;
+  const active=board.current, aim=round.level==='Easy'?(hover??keyFocus):null;
   const curX=center(x(active)),curY=center(y(active));
   const last=marks[marks.length-1];
   if(last&&!still){
@@ -898,7 +989,7 @@ function boardView(now){
   }
   for(let p of pins){
     const u=center(x(p)),v=center(y(p));
-    if(!changing&&hints.includes(p)){
+    if(!changing&&hints.includes(p)&&(round.level==='Easy'||now<revealUntil)){
       circle(c,u,v,21+pulse*3,'#ecbf462d');
       c.lineWidth=aim===p?2.8:1.9;c.strokeStyle=aim===p?'#956613':'#c59237';c.stroke();
     }else if(hasAim&&p===aim){
@@ -998,15 +1089,32 @@ const snd=(()=>{
 })();
 function read(key){try{return localStorage.getItem('halfwayInk.'+key)}catch{return null}}
 function save(key,value){try{localStorage.setItem('halfwayInk.'+key,String(value))}catch{}}
-let best=Math.max(0,Number(read('best'))||0);
+// The original single-mode record belongs to Easy. Store no player identity.
+const scoreKey=level=>level==='Easy'?'best':'best.'+level;
+const bests=Object.fromEntries(Object.keys(sets).map(level=>[level,Math.max(0,Number(read(scoreKey(level)))||0)]));
+const levelNotes={Easy:'Hints always on',Medium:'3 hints per round',Hard:'No hints'};
+const radios=[...document.querySelectorAll('input[name="level"]')];
+let level=radios.find(r=>r.value===read('level'))?.value||'Medium';
+function chooseLevel(value) {
+  level=value;
+  for(const radio of radios)radio.checked=radio.value===level;
+  $('topScore').textContent=bests[level];
+  $('best').setAttribute('aria-label',level+' best '+bests[level]);
+  $('levelNote').textContent=levelNotes[level];
+}
+for(const radio of radios)radio.addEventListener('change',()=>{
+  if(mode!=='home'||!radio.checked)return;
+  chooseLevel(radio.value);save('level',level);
+});
 let mode='home', round, board, marks=[], hints=[], changing=0, created=0;
+let revealUntil=0;
 let hover=null,keyFocus=null,messageUntil=0,lastFrame=-1e3,shownTime=-1;
 let startedAt=0,quietUntil=0;
 const cells=pins.map(p=>{
   const el=document.createElement('button');
   el.type='button';
   el.addEventListener('click',e=>select(p,e));
-  el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!changing)hover=p});
+  el.addEventListener('pointermove',e=>{if(round?.level==='Easy'&&e.pointerType==='mouse'&&!changing)hover=p});
   el.addEventListener('pointerleave',()=>{if(hover===p)hover=null});
   el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))keyFocus=p});
   el.addEventListener('blur',()=>{if(keyFocus===p)keyFocus=null});
@@ -1025,35 +1133,70 @@ $('targets').addEventListener('click',e=>{
   if(e.target===$('targets')&&!changing&&mode==='play'){
     const b=$('board').getBoundingClientRect();
     const u=(e.clientX-b.left)*500/b.width,v=(e.clientY-b.top)*500/b.height;
-    if(board.stars.some(s=>Math.hypot(center(sx(s))-u,center(sy(s))-v)<21)) message('Tap a pin beyond the star.', 'bad',1150);
+    if(board.stars.some(s=>Math.hypot(center(sx(s))-u,center(sy(s))-v)<21)) message('Tap a pin to move.', 'bad',1150);
   }
 });
 function message(text,style='',duration=0){
   $('feedback').textContent=text;$('feedback').className=style;
   messageUntil=duration?performance.now()+duration:0;
 }
-function hint(){
-  if(!hints.length)message('No star in reach. Move for 1 ink.','bad');
+function guidance(){
+  if(round.level!=='Easy'){
+    const left=board.stars.length;
+    const budget=board.ink>left?'1 spare stamp':board.ink+' stamp'+(board.ink===1?'':'s');
+    message(left+' star'+(left===1?'':'s')+' left · '+budget);
+  }else if(!hints.length)message('No star in reach. Move for 1 ink.','bad');
   else if(board.missed)message('Use the gold rings to reach the stars.');
   else if(hints.length>1)message('Choose a gold ring. Order matters.');
   else if(round.number===1)message('Tap a gold ring to stamp halfway.');
   else message('Stamp every star without a miss.');
 }
-function refresh(){
-  $('score').textContent=round.score;
-  $('ink').innerHTML=Array.from({length:board.cap},(_,i)=>'<svg class="'+(i<board.ink?'':'empty')+'" aria-hidden="true"><use href="#drop"/></svg>').join('');
-  $('ink').setAttribute('aria-label',board.ink+' stamps remaining');
-  hints=options(board);
+// Drawn rings, accessible pin labels and the button use one visibility state.
+function syncAssistance(){
+  const medium=round.level==='Medium', showing=revealUntil>0;
+  hints=(!changing&&(round.level==='Easy'||(medium&&showing)))?options(board):[];
+  const btn=$('hint');
+  btn.hidden=!medium;
+  if(medium){
+    btn.disabled=!!changing||showing||!round.hintsLeft;
+    btn.classList.toggle('revealed',showing);
+    $('hintBar').style.transform='scaleX('+(showing?1:0)+')';
+    $('hintCount').textContent=round.hintsLeft;
+    btn.setAttribute('aria-label','Hint, '+round.hintsLeft+' remaining');
+  }
   for(let p of pins){
     let note=p===board.current?', current position':hints.includes(p)?', can stamp a star':'';
     cells[p].setAttribute('aria-label','Row '+(y(p)+1)+', column '+(x(p)+1)+note);
     cells[p].tabIndex=p===board.current?0:-1;
   }
 }
+function requestHint(){
+  if(mode!=='play'||round.level!=='Medium'||changing||revealUntil||!round.hintsLeft)return;
+  const now=performance.now();
+  if(now>=round.end){finish();return}
+  if(!options(board).length){
+    message('Move first. Hint saved.','',1700);
+    return;
+  }
+  round.hintsLeft--;
+  revealUntil=now+revealMs;
+  syncAssistance();
+  message(hints.length===1?'Gold ring marks a hit.':'Gold rings mark hits.','good',revealMs);
+  boardView(now);
+  snd.unlock();snd.play('pin');
+}
+function refresh(){
+  $('score').textContent=round.score;
+  $('ink').innerHTML=Array.from({length:board.cap},(_,i)=>'<svg class="'+(i<board.ink?'':'empty')+'" aria-hidden="true"><use href="#drop"/></svg>').join('');
+  $('ink').setAttribute('aria-label',board.ink+' stamps remaining');
+  $('starList').textContent='Remaining stars, '+board.stars.slice().sort((a,b)=>a-b).map(s=>'row '+(sy(s)+1)+' column '+(sx(s)+1)).join('. ');
+  revealUntil=0;
+  syncAssistance();
+}
 function loadPuzzle(now) {
   board=nextLayout(round);created=now;changing=0;marks=[];hover=null;
   $('puzzle').textContent='Puzzle '+String(round.number).padStart(2,'0');
-  refresh();hint();
+  refresh();guidance();
   if(keyFocus!==null)cells[board.current].focus({preventScroll:true});
   boardView(now);
 }
@@ -1062,14 +1205,14 @@ function select(p,event){
   if(mode!=='play'||changing)return;
   if(now>=round.end){finish();return}
   if(p===board.current){
-    message('You’re here. Choose a different pin.','',1150);return;
+    message('Choose a different pin.','',1150);return;
   }
   // Leave the star itself outside the hit area of either adjacent pin.
   if(event.detail&&event.clientX!==0){
     const b=$('board').getBoundingClientRect();
     let u=(event.clientX-b.left)*500/b.width,v=(event.clientY-b.top)*500/b.height;
     if(board.stars.some(s=>Math.hypot(u-center(sx(s)),v-center(sy(s)))<18)){
-      message('Tap a pin beyond the star.','bad',1150);return;
+      message('Tap a pin to move.','bad',1150);return;
     }
   }
   const m=move(board,p);if(!m)return;
@@ -1078,20 +1221,22 @@ function select(p,event){
   if(m.perfect)round.perfect++;
   snd.unlock();snd.play('pin');snd.play(m.hit?'star':'miss');
   if(m.perfect)snd.play('perfect');
+  if(m.done)changing=now+(m.cleared?625:720);
   refresh();
   if(m.done){
-    changing=now+(m.cleared?625:720);
-    if(m.perfect)message('Perfect!  +1 star  ·  +2 bonus','good');
+    if(m.perfect)message('Perfect! +2 bonus','good');
     else if(m.cleared)message('Puzzle clear!  +1 star','good');
     else message((m.hit?'+1 star  ·  ':'Miss  ·  ')+'Out of ink','bad');
   } else if(!m.hit) {
-    message(hints.length?'Miss  ·  1 ink spent':'Miss  ·  1 ink spent. Reposition.','bad',900);
+    message(round.level==='Easy'&&!hints.length?'Miss  ·  1 ink spent. Reposition.':'Miss  ·  1 ink spent','bad',900);
+  } else if(round.level!=='Easy') {
+    message('+1 star  ·  '+board.stars.length+' left','good',760);
   } else if(!hints.length) {
     message('+1 star  ·  Move to line up the next one.','',1150);
   } else if(round.number===1){
     message('+1 star  ·  You’re on the new pin.','good',1050);
   } else {
-    hint();
+    guidance();
   }
   boardView(now);
 }
@@ -1104,7 +1249,14 @@ function tick(now) {
   }
   $('progress').style.transform='scaleX('+clamp(left/(seconds*1000))+')';
   if(changing&&now>=changing)loadPuzzle(now);
-  if(messageUntil&&now>=messageUntil)hint();
+  if(revealUntil){
+    if(now>=revealUntil){
+      revealUntil=0;syncAssistance();guidance();boardView(now);
+    }else{
+      $('hintBar').style.transform='scaleX('+clamp((revealUntil-now)/revealMs)+')';
+    }
+  }
+  if(messageUntil&&now>=messageUntil)guidance();
   if(now-lastFrame>=30){boardView(now);lastFrame=now}
 }
 function show(next){
@@ -1115,16 +1267,25 @@ function show(next){
 function start(event){
   if(mode==='play'||performance.now()<quietUntil)return;
   snd.unlock();snd.play('pin');
+  $('play').dataset.level=level;
+  $('levelTitle').textContent=level;
+  $('hint').hidden=level!=='Medium';
   show('play');dimensions();
   hover=keyFocus=null;shownTime=-1;lastFrame=-1e3;
   const now=performance.now();
-  round=makeRound(now);loadPuzzle(now);tick(now);
+  round=makeRound(now,level);loadPuzzle(now);tick(now);
   if(event.detail===0){keyFocus=board.current;cells[keyFocus].focus({preventScroll:true})}
 }
 function finish(){
   if(mode!=='play')return;
-  const record=round.score>best;
-  if(record){best=round.score;save('best',best)}
+  const record=round.score>bests[round.level];
+  if(record){
+    bests[round.level]=round.score;
+    save(scoreKey(round.level),round.score);
+  }
+  const best=bests[round.level];
+  $('finalLevel').textContent=round.level;
+  revealUntil=0;hints=[];
   $('final').textContent=round.score;
   $('bestResult').textContent=$('topScore').textContent=best;
   $('perfectResult').textContent=round.perfect;
@@ -1150,7 +1311,14 @@ document.addEventListener('visibilitychange',()=>{
 });
 $('start').addEventListener('click',start);
 $('again').addEventListener('click',start);
-$('topScore').textContent=best;
+$('hint').addEventListener('click',requestHint);
+$('change').addEventListener('click',event=>{
+  if(mode!=='results'||performance.now()<quietUntil)return;
+  chooseLevel(round.level);show('home');
+  startedAt=performance.now();lastFrame=-1e3;demo(0);
+  if(!event.detail)radios.find(r=>r.checked).focus({preventScroll:true});
+});
+chooseLevel(level);
 function makeArtwork(){
   paintTitle();paper();paintButton('startBrush');paintButton('againBrush');resultsRing();
 }
